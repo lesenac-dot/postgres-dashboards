@@ -1,0 +1,10 @@
+Screen { background: #0d1117; color: #e6edf3; }
+Header { background: #161b22; color: #58a6ff; text-style: bold; height: 1; }
+Footer { background: #161b22; color: #c9d1d9; height: 1; }
+ContentSwitcher { height: 1fr; width: 1fr; background: #0d1117; }
+ContentSwitcher > Static { padding: 1 2; background: #0d1117; }
+MetricTable { height: 1fr; width: 1fr; margin: 0 1; border: solid #30363d; background: #0d1117; }
+DataTable > .datatable--header { background: #1c2128; color: #58a6ff; text-style: bold; }
+DataTable > .datatable--cursor { background: #1f6feb; color: white; }
+DataTable > .datatable--even-row { background: #161b22; }
+DataTable > .datatable--odd-row { background: #0d1117; }
