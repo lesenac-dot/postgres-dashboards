@@ -1,4 +1,4 @@
-# Postgres TimWe
+# Postgres Dashboards
 
 Monitor PostgreSQL em terminal, com painéis adicionais para ambientes que usam Patroni e Consul. PostgreSQL comum funciona sem Patroni e sem Consul.
 
@@ -69,15 +69,15 @@ Para visualizar as queries de todos os usuários, o usuário de monitoramento de
 ## Clonar o projeto
 
 ```powershell
-git clone https://github.com/lesenac-dot/postgres-timwe.git
-Set-Location -LiteralPath .\postgres-timwe
+git clone https://github.com/lesenac-dot/postgres-dashboards.git
+Set-Location -LiteralPath .\postgres-dashboards
 ```
 
 No Linux ou macOS:
 
 ```bash
-git clone https://github.com/lesenac-dot/postgres-timwe.git
-cd postgres-timwe
+git clone https://github.com/lesenac-dot/postgres-dashboards.git
+cd postgres-dashboards
 ```
 
 ## How to — instalar no Windows
@@ -87,7 +87,7 @@ cd postgres-timwe
 Entre na pasta clonada:
 
 ```powershell
-Set-Location -LiteralPath .\postgres-timwe
+Set-Location -LiteralPath .\postgres-dashboards
 ```
 
 ### 2. Instalação automática
@@ -119,7 +119,7 @@ Use sempre `.venv\Scripts\python.exe`; assim a instalação e a execução usam 
 ## How to — instalar no Linux/macOS
 
 ```bash
-cd /caminho/para/postgres-timwe
+cd /caminho/para/postgres-dashboards
 chmod +x install.sh
 ./install.sh
 .venv/bin/python app.py --version
@@ -205,7 +205,7 @@ Para não mostrar as senhas na lista de processos nem no histórico, defina-as e
 
 ```powershell
 $env:PGPASSWORD = 'SENHA_DO_POSTGRES'
-$env:POSTGRES_TIMWE_SSH_PASSWORD = 'SENHA_DO_USUARIO_SSH'
+$env:POSTGRES_DASHBOARDS_SSH_PASSWORD = 'SENHA_DO_USUARIO_SSH'
 
 .\.venv\Scripts\python.exe app.py `
   --host 'db.internal.example' `
@@ -221,7 +221,7 @@ Apague as variáveis ao terminar:
 
 ```powershell
 Remove-Item Env:PGPASSWORD
-Remove-Item Env:POSTGRES_TIMWE_SSH_PASSWORD
+Remove-Item Env:POSTGRES_DASHBOARDS_SSH_PASSWORD
 ```
 
 Também é possível usar `--password` e `--ssh-password`, mas isso pode deixar as senhas visíveis no histórico e na lista de processos.
@@ -245,7 +245,7 @@ $env:PGPASSWORD = 'SENHA_DO_POSTGRES'
 Para uma chave protegida por senha, defina:
 
 ```powershell
-$env:POSTGRES_TIMWE_SSH_KEY_PASSWORD = 'SENHA_DA_CHAVE'
+$env:POSTGRES_DASHBOARDS_SSH_KEY_PASSWORD = 'SENHA_DA_CHAVE'
 ```
 
 Teste primeiro se o SSH responde:
@@ -301,7 +301,7 @@ O SQL do PostgreSQL informa o tamanho utilizado por database, relação e tables
 Defina a senha fora da linha de comando:
 
 ```powershell
-$env:POSTGRES_TIMWE_OS_PASSWORD = 'SENHA_DO_USUARIO_LINUX'
+$env:POSTGRES_DASHBOARDS_OS_PASSWORD = 'SENHA_DO_USUARIO_LINUX'
 ```
 
 Pressione `O` para abrir Host OS. A coleta executa somente `cat /proc/loadavg`, `free -b` e `df -Pk`; ela não altera o servidor.
@@ -358,15 +358,15 @@ Use `--sslmode require`. Para validação completa de certificado, configure cer
 O log fica no diretório temporário do sistema:
 
 ```powershell
-Get-Content (Join-Path $env:TEMP 'postgres_timwe.log') -Tail 100
+Get-Content (Join-Path $env:TEMP 'postgres_dashboards.log') -Tail 100
 ```
 
 ## Estrutura
 
 ```text
-postgres-timwe/
+postgres-dashboards/
 ├── app.py
-├── postgres_timwe.tcss
+├── postgres_dashboards.tcss
 ├── install.ps1
 ├── install.sh
 ├── requirements.txt

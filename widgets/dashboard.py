@@ -37,7 +37,7 @@ class DashboardPanel(Widget):
         role="REPLICA" if i.get("replica") else "PRIMARY";rc="yellow" if i.get("replica") else "green"
         t.add_row(f"[bold cyan]{i.get('database','?')}[/]",f"[dim]v[/]{i.get('version','?')}",f"[{rc}]{role}[/]",f"[green]{'READ ONLY' if i.get('replica') else 'READ WRITE'}[/]",f"[dim]up[/] [bold]{i.get('uptime','?')}[/]")
         t.add_row(f"[dim]host:[/] {i.get('host_name','?')}",f"[dim]port:[/] {i.get('port','?')}",f"[dim]user:[/] {i.get('connected_as','?')}",f"[dim]size:[/] {i.get('database_size','?')}",f"[dim]ssl:[/] {i.get('ssl_status','?')}")
-        self.query_one("#dash-header",Static).update(Panel(t,title="[bold white] Postgres TimWe [/ ]",border_style="blue",padding=(0,1)))
+        self.query_one("#dash-header",Static).update(Panel(t,title="[bold white] Postgres Dashboards [/ ]",border_style="blue",padding=(0,1)))
     def _metrics(self,i,r,s):
         total=float(i.get("connections",0) or 0);maximum=float(i.get("max_connections",1) or 1);util=total/maximum*100
         health=Table.grid(padding=(0,1));health.add_column(width=18);health.add_column()

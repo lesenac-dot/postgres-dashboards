@@ -20,5 +20,5 @@ $VenvPython = Join-Path $ProjectDir ".venv\Scripts\python.exe"
 if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar as dependências." }
 
 Write-Host ""
-Write-Host "Postgres TimWe instalado." -ForegroundColor Green
+Write-Host "Postgres Dashboards instalado." -ForegroundColor Green
 Write-Host "Execute: .\.venv\Scripts\python.exe app.py --help"

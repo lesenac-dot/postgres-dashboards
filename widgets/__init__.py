@@ -1,1 +1,1 @@
-"""Postgres TimWe visual widgets."""
+"""Postgres Dashboards visual widgets."""

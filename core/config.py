@@ -32,7 +32,7 @@ class AppConfig:
     def make_dsn(self, host: str | None = None, port: int | None = None) -> str:
         return (f"host={host or self.host} port={port or self.port} dbname={self.database} user={self.username} "
                 f"password={self.password} sslmode={self.sslmode} connect_timeout={self.connection_timeout} "
-                "application_name=postgres-timwe")
+                "application_name=postgres-dashboards")
 
     @property
     def dsn(self) -> str:

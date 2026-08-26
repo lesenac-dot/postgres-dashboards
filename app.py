@@ -1,4 +1,4 @@
-"""Postgres TimWe terminal monitor."""
+"""Postgres Dashboards terminal monitor."""
 from __future__ import annotations
 import argparse, asyncio, logging, os, sys, tempfile, time
 from pathlib import Path
@@ -11,7 +11,7 @@ from textual.binding import Binding
 from textual.widgets import ContentSwitcher, DataTable, Footer, Header, Static
 from core.config import AppConfig
 from core.connection_manager import ConnectionManager
-from core.version import BANNER_ART, __version__
+from core.version import __version__
 from widgets.dashboard import DashboardPanel
 
 # psycopg async requires a selector-based loop on Windows. Textual creates its
@@ -19,7 +19,7 @@ from widgets.dashboard import DashboardPanel
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
-logging.basicConfig(level=logging.INFO, handlers=[logging.FileHandler(Path(tempfile.gettempdir()) / "postgres_timwe.log")])
+logging.basicConfig(level=logging.INFO, handlers=[logging.FileHandler(Path(tempfile.gettempdir()) / "postgres_dashboards.log")])
 
 QUERIES = {
 "sessions": """SELECT pid,usename,datname,application_name,client_addr::text,state,wait_event_type,wait_event,
@@ -190,9 +190,9 @@ class MetricTable(DataTable):
             self.add_row("Unavailable",str(exc).splitlines()[0][:180])
         finally:self.last_refresh=time.monotonic()
 
-class PostgresTimWeApp(App):
-    TITLE=f"Postgres TimWe v{__version__}"; SUB_TITLE="PostgreSQL · Patroni · Consul"
-    CSS_PATH=Path(__file__).parent / "postgres_timwe.tcss"
+class PostgresDashboardsApp(App):
+    TITLE=f"Postgres Dashboards v{__version__}"; SUB_TITLE="PostgreSQL · Patroni · Consul"
+    CSS_PATH=Path(__file__).parent / "postgres_dashboards.tcss"
     BINDINGS=[Binding("f1","show_panel('overview')","Dashboard"),Binding("f2","show_panel('sessions')","Sessions"),
         Binding("f3","show_panel('top_sql')","Top SQL"),Binding("f4","show_panel('wait_events')","Waits"),Binding("f5","show_panel('locks')","Locks"),
         Binding("f6","show_panel('replication')","Replication"),Binding("f7","show_panel('wal')","WAL"),Binding("f8","show_panel('vacuum')","Vacuum"),
@@ -295,20 +295,20 @@ class PostgresTimWeApp(App):
     async def on_unmount(self): await self.manager.close()
 
 def make_parser():
-    p=argparse.ArgumentParser(description="Postgres TimWe — PostgreSQL, Patroni and Consul terminal monitor")
+    p=argparse.ArgumentParser(description="Postgres Dashboards — PostgreSQL, Patroni and Consul terminal monitor")
     p.add_argument("--host",default="localhost");p.add_argument("--port",type=int,default=5432);p.add_argument("--database","--dbname",default="postgres")
     p.add_argument("--user",default="postgres");p.add_argument("--password",default=os.getenv("PGPASSWORD", ""));p.add_argument("--sslmode",default="prefer");p.add_argument("--refresh",type=int,default=5)
     p.add_argument("--patroni-url");p.add_argument("--consul-url");p.add_argument("--consul-service",default="patroni");p.add_argument("--consul-token",default=os.getenv("CONSUL_HTTP_TOKEN"))
     p.add_argument("--os-host",help="Linux PostgreSQL host for read-only SSH metrics");p.add_argument("--os-port",type=int,default=22);p.add_argument("--os-user")
-    p.add_argument("--os-password",default=os.getenv("POSTGRES_TIMWE_OS_PASSWORD"));p.add_argument("--os-key");p.add_argument("--os-key-password",default=os.getenv("POSTGRES_TIMWE_OS_KEY_PASSWORD"))
+    p.add_argument("--os-password",default=os.getenv("POSTGRES_DASHBOARDS_OS_PASSWORD"));p.add_argument("--os-key");p.add_argument("--os-key-password",default=os.getenv("POSTGRES_DASHBOARDS_OS_KEY_PASSWORD"))
     p.add_argument("--ssh-host",help="SSH bastion/jump host");p.add_argument("--ssh-port",type=int,default=22);p.add_argument("--ssh-user")
-    p.add_argument("--ssh-password",default=os.getenv("POSTGRES_TIMWE_SSH_PASSWORD"));p.add_argument("--ssh-key",help="Private key file");p.add_argument("--ssh-key-password",default=os.getenv("POSTGRES_TIMWE_SSH_KEY_PASSWORD"))
+    p.add_argument("--ssh-password",default=os.getenv("POSTGRES_DASHBOARDS_SSH_PASSWORD"));p.add_argument("--ssh-key",help="Private key file");p.add_argument("--ssh-key-password",default=os.getenv("POSTGRES_DASHBOARDS_SSH_KEY_PASSWORD"))
     p.add_argument("--version",action="store_true")
     return p
 def main():
     a=make_parser().parse_args()
-    if a.version: Console().print(BANNER_ART,style="bold cyan");Console().print(f"Postgres TimWe v{__version__}");return
-    PostgresTimWeApp(AppConfig(host=a.host,port=a.port,database=a.database,username=a.user,password=a.password,sslmode=a.sslmode,
+    if a.version: Console().print(f"Postgres Dashboards v{__version__}", style="bold cyan");return
+    PostgresDashboardsApp(AppConfig(host=a.host,port=a.port,database=a.database,username=a.user,password=a.password,sslmode=a.sslmode,
         refresh_interval=max(1,a.refresh),patroni_url=a.patroni_url,consul_url=a.consul_url,consul_service=a.consul_service,consul_token=a.consul_token,
         ssh_host=a.ssh_host,ssh_port=a.ssh_port,ssh_username=a.ssh_user,ssh_password=a.ssh_password,ssh_key=a.ssh_key,ssh_key_password=a.ssh_key_password,
         os_host=a.os_host,os_port=a.os_port,os_username=a.os_user,os_password=a.os_password,os_key=a.os_key,os_key_password=a.os_key_password)).run()

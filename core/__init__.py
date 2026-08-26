@@ -1,1 +1,1 @@
-"""Core services for Postgres TimWe."""
+"""Core services for Postgres Dashboards."""
